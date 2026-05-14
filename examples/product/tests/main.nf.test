@@ -1,0 +1,23 @@
+nextflow_pipeline {
+
+    name "Test product factory"
+    script "../main.nf"
+
+    tag "examples"
+    tag "examples/product"
+    tag "paramspace"
+
+    test("emits cartesian product as channel rows") {
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.stdout.findAll { it.startsWith('row:') }.size() == 4 },
+                { assert workflow.stdout.any { it.contains('alpha~0.5/beta~0.1') } },
+                { assert workflow.stdout.any { it.contains('alpha~0.5/beta~0.2') } },
+                { assert workflow.stdout.any { it.contains('alpha~1.0/beta~0.1') } },
+                { assert workflow.stdout.any { it.contains('alpha~1.0/beta~0.2') } }
+            )
+        }
+    }
+}

@@ -12,6 +12,10 @@ clean:
 test:
 	./gradlew test
 
+# Run nf-test integration tests (requires `make install` first)
+test-integration:
+	nf-test test
+
 # Install the plugin into local nextflow plugins dir
 install:
 	./gradlew install

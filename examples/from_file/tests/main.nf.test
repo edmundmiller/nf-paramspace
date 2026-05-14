@@ -1,0 +1,22 @@
+nextflow_pipeline {
+
+    name "Test fromParamspace CSV loader"
+    script "../main.nf"
+
+    tag "examples"
+    tag "examples/from_file"
+    tag "paramspace"
+
+    test("loads csv rows with header into a Paramspace") {
+
+        then {
+            assertAll(
+                { assert workflow.success },
+                { assert workflow.stdout.findAll { it.startsWith('row:') }.size() == 3 },
+                { assert workflow.stdout.any { it.contains('alpha~0.5/beta~0.1') } },
+                { assert workflow.stdout.any { it.contains('alpha~1.0/beta~0.2') } },
+                { assert workflow.stdout.any { it.contains('alpha~2.0/beta~0.3') } }
+            )
+        }
+    }
+}
