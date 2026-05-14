@@ -10,8 +10,7 @@ nextflowPlugin {
     provider = 'Seqera'
     className = 'seqera.plugin.ParamspacePlugin'
     extensionPoints = [
-        'seqera.plugin.ParamspaceExtension',
-        'seqera.plugin.ParamspaceFactory'
+        'seqera.plugin.ParamspaceExtension'
     ]
 
 }
