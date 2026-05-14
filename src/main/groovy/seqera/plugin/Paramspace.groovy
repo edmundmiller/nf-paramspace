@@ -17,7 +17,6 @@
 package seqera.plugin
 
 import groovy.transform.CompileStatic
-import groovyx.gpars.dataflow.DataflowQueue
 import groovyx.gpars.dataflow.DataflowWriteChannel
 import nextflow.Channel
 
@@ -88,10 +87,7 @@ class Paramspace implements Iterable<ParamspaceRow> {
     }
 
     DataflowWriteChannel toChannel() {
-        def ch = new DataflowQueue()
-        rows().each { ch.bind(it) }
-        ch.bind(Channel.STOP)
-        return ch
+        return Channel.fromList(rows())
     }
 
     DataflowWriteChannel getChannel() {
